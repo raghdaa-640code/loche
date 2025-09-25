@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Loche - الصفحة الرئيسية</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f8fb;
+    }
+    nav {
+      background: #0077b6;
+      color: white;
+      padding: 10px;
+      display: flex;
+      justify-content: space-around;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 15px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      background: #005f86;
+      border-radius: 5px;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #0077b6;
+      color: white;
+    }
+    header h1 {
+      margin: 0;
+    }
+    .container {
+      width: 90%;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #0077b6;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #0077b6;
+      color: white;
+    }
+    .stars button {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #ccc;
+    }
+    .stars button.active {
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط التنقل -->
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="booking.html">الحجز</a>
+    <a href="admin.html">لوحة الأدمن</a>
+  </nav>
+
+  <!-- الهيدر -->
+  <header>
+    <h1>مرحباً بك في Loche</h1>
+    <p>منصة حجز المواصلات للطلاب من وإلى جامعة دمياط</p>
+  </header>
+
+  <!-- جدول الكباتن -->
+  <div class="container">
+    <h2>قائمة الكباتن المتاحين</h2>
+    <table>
+      <tr>
+        <th>اسم الكابتن</th>
+        <th>نوع العربية</th>
+        <th>رقم العربية</th>
+        <th>النوع</th>
+        <th>التقييم</th>
+      </tr>
+      <tr>
+        <td>محمد</td>
+        <td>ميكروباص</td>
+        <td>1234</td>
+        <td>رجل</td>
+        <td class="stars">
+          <button onclick="rate(this,1)">★</button>
+          <button onclick="rate(this,2)">★</button>
+          <button onclick="rate(this,3)">★</button>
+          <button onclick="rate(this,4)">★</button>
+          <button onclick="rate(this,5)">★</button>
+        </td>
+      </tr>
+      <tr>
+        <td>سعاد</td>
+        <td>ميني باص</td>
+        <td>5678</td>
+        <td>ست</td>
+        <td class="stars">
+          <button onclick="rate(this,1)">★</button>
+          <button onclick="rate(this,2)">★</button>
+          <button onclick="rate(this,3)">★</button>
+          <button onclick="rate(this,4)">★</button>
+          <button onclick="rate(this,5)">★</button>
+        </td>
+      </tr>
+      <tr>
+        <td>خالد</td>
+        <td>ملاكي</td>
+        <td>9101</td>
+        <td>رجل</td>
+        <td class="stars">
+          <button onclick="rate(this,1)">★</button>
+          <button onclick="rate(this,2)">★</button>
+          <button onclick="rate(this,3)">★</button>
+          <button onclick="rate(this,4)">★</button>
+          <button onclick="rate(this,5)">★</button>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <script>
+    function rate(btn, stars) {
+      let parent = btn.parentElement;
+      let allStars = parent.querySelectorAll("button");
+      allStars.forEach((star, index) => {
+        if (index < stars) {
+          star.classList.add("active");
+        } else {
+          star.classList.remove("active");
+        }
+      });
+    }
+  </script>
+</body>
+</html>

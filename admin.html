@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة تحكم الأدمن - Loche</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f8fb;
+    }
+    /* ====== شريط التنقل ====== */
+    nav {
+      background: #0077b6;
+      color: white;
+      padding: 10px;
+      display: flex;
+      justify-content: space-around;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 15px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      background: #005f86;
+      border-radius: 5px;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 20px 0;
+      color: #0077b6;
+    }
+
+    .container {
+      width: 85%;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    /* ====== جدول عام ====== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th {
+      background: #0077b6;
+      color: white;
+      padding: 10px;
+    }
+    td {
+      padding: 10px;
+      text-align: center;
+    }
+
+    .actions button {
+      margin: 2px;
+      padding: 6px 12px;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+    .accept {
+      background: #28a745;
+      color: white;
+    }
+    .reject {
+      background: #dc3545;
+      color: white;
+    }
+
+    /* ====== نموذج إضافة كابتن ====== */
+    .form-section {
+      margin-top: 30px;
+    }
+    .form-section input, 
+    .form-section select, 
+    .form-section button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    .form-section button {
+      background: #0077b6;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .form-section button:hover {
+      background: #005f86;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== شريط التنقل ====== -->
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="booking.html">الحجز</a>
+    <a href="admin.html">لوحة الأدمن</a>
+  </nav>
+
+  <h1>لوحة تحكم الأدمن - Loche</h1>
+
+  <div class="container">
+    <!-- ====== جدول الطلبات ====== -->
+    <h2 style="color:#0077b6;">الطلبات</h2>
+    <table>
+      <tr>
+        <th>اسم العميل</th>
+        <th>نوع الوسيلة</th>
+        <th>عدد الأفراد</th>
+        <th>المسار</th>
+        <th>الميعاد</th>
+        <th>الإجراءات</th>
+      </tr>
+      <tr>
+        <td>أحمد</td>
+        <td>ميكروباص</td>
+        <td>5</td>
+        <td>القاهرة → دمياط</td>
+        <td>10 صباحاً</td>
+        <td class="actions">
+          <button class="accept" onclick="acceptOrder(this)">قبول</button>
+          <button class="reject" onclick="rejectOrder(this)">رفض</button>
+        </td>
+      </tr>
+      <tr>
+        <td>منة</td>
+        <td>ميني باص</td>
+        <td>12</td>
+        <td>المنصورة → دمياط</td>
+        <td>1 ظهراً</td>
+        <td class="actions">
+          <button class="accept" onclick="acceptOrder(this)">قبول</button>
+          <button class="reject" onclick="rejectOrder(this)">رفض</button>
+        </td>
+      </tr>
+      <tr>
+        <td>خالد</td>
+        <td>ملاكي</td>
+        <td>3</td>
+        <td>دمياط الجديدة → جامعة دمياط</td>
+        <td>8 صباحاً</td>
+        <td class="actions">
+          <button class="accept" onclick="acceptOrder(this)">قبول</button>
+          <button class="reject" onclick="rejectOrder(this)">رفض</button>
+        </td>
+      </tr>
+      <tr>
+        <td>سارة</td>
+        <td>ميكروباص</td>
+        <td>7</td>
+        <td>شربين → دمياط</td>
+        <td>9 صباحاً</td>
+        <td class="actions"><button class="reject" onclick="rejectOrder(this)">رفض</button>
+        </td>
+      </tr>
+      <tr>
+        <td>محمود</td>
+        <td>ميني باص</td>
+        <td>15</td>
+        <td>المنزلة → دمياط</td>
+        <td>11 صباحاً</td>
+        <td class="actions">
+          <button class="accept" onclick="acceptOrder(this)">قبول</button>
+          <button class="reject" onclick="rejectOrder(this)">رفض</button>
+        </td>
+      </tr>
+    </table>
+
+    <!-- ====== نموذج إضافة كابتن ====== -->
+    <div class="form-section">
+      <h2 style="color:#0077b6;">إضافة كابتن جديد</h2>
+      <form id="captainForm">
+        <input type="text" id="captainName" placeholder="اسم الكابتن" required>
+        <input type="text" id="carType" placeholder="نوع العربية (ميكروباص / ميني باص / ملاكي)" required>
+        <input type="text" id="carNumber" placeholder="رقم العربية" required>
+        <select id="captainGender" required>
+          <option value="">اختر النوع</option>
+          <option value="رجل">رجل</option>
+          <option value="ست">ست</option>
+        </select>
+        <button type="submit">إضافة</button>
+      </form>
+    </div>
+
+    <!-- ====== جدول الكباتن ====== -->
+    <h2 style="color:#0077b6;">قائمة الكباتن</h2>
+    <table id="captainsTable">
+      <tr>
+        <th>اسم الكابتن</th>
+        <th>نوع العربية</th>
+        <th>رقم العربية</th>
+        <th>النوع</th>
+      </tr>
+    </table>
+  </div>
+
+  <script>
+    // دوال القبول والرفض
+    function acceptOrder(btn) {
+      let row = btn.parentElement.parentElement;
+      row.style.backgroundColor = "#d4edda"; // أخضر فاتح
+    }
+    function rejectOrder(btn) {
+      let row = btn.parentElement.parentElement;
+      row.style.backgroundColor = "#f8d7da"; // أحمر فاتح
+    }
+
+    // إضافة كابتن جديد للجدول
+    document.getElementById("captainForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let name = document.getElementById("captainName").value;
+      let carType = document.getElementById("carType").value;
+      let carNumber = document.getElementById("carNumber").value;
+      let gender = document.getElementById("captainGender").value;
+
+      let table = document.getElementById("captainsTable");
+      let newRow = table.insertRow();
+      newRow.insertCell(0).innerText = name;
+      newRow.insertCell(1).innerText = carType;
+      newRow.insertCell(2).innerText = carNumber;
+      newRow.insertCell(3).innerText = gender;
+
+      this.reset();
+    });
+  </script>
+</body>
+</html>
+          <button class="accept" onclick="acceptOrder(this)">قبول</button>
